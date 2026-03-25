@@ -1,0 +1,103 @@
+{
+    "_version": "1.15.0",
+    "sap.app": {
+        "id": "ns.ObjectTypeCard",
+        "type": "card",
+        "title": "Object Card Brownbag",
+        "subTitle": "",
+        "applicationVersion": {
+            "version": "1.0.0"
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": {
+            "desktop": true,
+            "phone": true,
+            "tablet": true
+        },
+        "icons": {
+            "icon": "sap-icon://switch-classes"
+        }
+    },
+    "sap.card": {
+        "type": "Object",
+        "designtime": "dt/configuration",
+        "data": {
+            "request": {
+                "url": "{{destinations.key}}/odata/v4/catalog/Projects"
+            },
+            "path": "/value/0"
+        },
+        "header": {
+            "icon": {
+                "src": "{Icon}"
+            },
+            "title": "{Name}",
+            "subTitle": "",
+            "data": {
+                "request": {
+                    "url": "{{destinations.key}}/odata/v4/catalog/Projects"
+                },
+                "path": "/value/0"
+            }
+        },
+        "content": {
+            "groups": [
+                {
+                    "title": "Contact Details",
+                    "items": [
+                        {
+                            "label": "Name",
+                            "value": "{Name}"
+                        },
+                        {
+                            "label": "Job Title",
+                            "value": "{JobTitle}"
+                        },
+                        {
+                            "label": "Project Description",
+                            "value": "{ProjectDescription}"
+                        }
+                    ]
+                },
+                {
+                    "title": "Project Details",
+                    "items": [
+                        {
+                            "label": "Project",
+                            "value": "{ProjectID}"
+                        },
+                        {
+                            "label": "Job Responsibilities",
+                            "value": "{JobResponsibilities}"
+                        },
+                        {
+                            "label": "Hire Date",
+                            "value": "{HireDate}"
+                        }
+                    ]
+                },
+                {
+                    "title": "Status",
+                    "items": [
+                        {
+                            "label": "Status",
+                            "value": "{Status}"
+                        }
+                    ]
+                }
+            ]
+        },
+        "configuration": {
+            "destinations": {
+                "key": {
+                    "name": "Data_for_Cards"
+                }
+            }
+        }
+    },
+    "sap.platform.mobilecards": {
+        "compatible": false
+    }
+}
